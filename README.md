@@ -4,7 +4,7 @@
 
 A prototype that reads technical support questions, recommends an IT support team, and sends unclear or multi-issue questions to human review. I built it to explore how an AI-assisted intake workflow compares with transparent keyword rules.
 
-[View the project poster](docs/project-poster.pdf)
+[View the project poster](docs/project_poster.pdf)
 
 > **Final evaluation:** Gemini v2 correctly categorized **16/20 (80%)** held-out questions; keyword rules v1 categorized **12/20 (60%)**. These are results on a small, purposefully balanced project dataset, not production performance.
 
