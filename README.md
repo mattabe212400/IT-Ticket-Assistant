@@ -24,6 +24,8 @@ Support teams must interpret free-text requests before assigning them. A product
 
 ### Workflow
 
+![Final Gemini routing workflow](docs/gemini-workflow.png)
+
 `Google Sheets input → n8n sequential loop → Gemini classification → structured output validation → fixed team mapping → Google Sheets results`
 
 The keyword workflow uses the same input and output structure with deterministic rules in place of Gemini. The five outcomes are `account_access` (Identity Support), `software` (Application Support), `network_connectivity` (Network Support), `hardware` (Device Support), and `review` (Human Review).
