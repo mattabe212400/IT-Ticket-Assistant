@@ -1,0 +1,351 @@
+{
+  "name": "IT Ticket Assistant — Microsoft Q&A Keyword Development v1",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_SHEET_TAB_ID",
+          "mode": "list",
+          "cachedResultName": "Keyword Development Results",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $json.title }}",
+            "description": "={{ $json.description }}",
+            "predicted_category": "={{ $json.predicted_category }}",
+            "predicted_team": "={{ $json.predicted_team }}",
+            "review_required": "={{ $json.review_required }}",
+            "processing_status": "={{ $json.processing_status }}",
+            "run_id": "={{ $json.run_id }}",
+            "question_id": "={{ $json.question_id }}",
+            "model_name": "={{ $json.model_name }}",
+            "prompt_version": "={{ $json.prompt_version }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "question_id",
+              "displayName": "question_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "predicted_category",
+              "displayName": "predicted_category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "predicted_team",
+              "displayName": "predicted_team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "review_required",
+              "displayName": "review_required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "processing_status",
+              "displayName": "processing_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "model_name",
+              "displayName": "model_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prompt_version",
+              "displayName": "prompt_version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        -112
+      ],
+      "id": "15f4661c-e688-490f-8af5-c71cfe43a391",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aedd6c6f-7f6e-4f2b-b1b7-9cfb49344014",
+              "name": "=question_id",
+              "value": "={{ $json.question_id }}",
+              "type": "string"
+            },
+            {
+              "id": "77d07a9b-4818-4e0d-8953-d73bdcb6d060",
+              "name": "=title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "05fd493e-450f-4e3d-99ea-dfdc97cd0b7a",
+              "name": "=description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        416,
+        -80
+      ],
+      "id": "16be4de0-7374-4d0b-b15a-65574c8f60a5",
+      "name": "Ticket Input"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -64
+      ],
+      "id": "b17aa265-aed0-4b76-966b-5b98aef81acd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        208,
+        -80
+      ],
+      "id": "496f0780-20d7-4b9e-a53b-97912ae1c704",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const question = $json;\nconst text = `${question.title ?? ''} ${question.description ?? ''}`\n  .toLowerCase();\n\nconst rules = {\n  account_access:\n    /\\b(password|account|username|verification|recovery|mfa)\\b/,\n\n  software:\n    /\\b(excel|word|outlook|powerpoint|office|application|installer|driver|add-in)\\b/,\n\n  network_connectivity:\n    /\\b(wi-fi|wifi|ethernet|internet|network|vpn|wireless|hotspot)\\b/,\n\n  hardware:\n    /\\b(cracked|crack|mouse|keyboard|monitor|cable|screen)\\b/\n};\n\nconst teams = {\n  account_access: 'Identity Support',\n  software: 'Application Support',\n  network_connectivity: 'Network Support',\n  hardware: 'Device Support',\n  review: 'Human Review'\n};\n\nconst matches = Object.entries(rules)\n  .filter(([category, pattern]) => pattern.test(text))\n  .map(([category]) => category);\n\nconst category = matches.length === 1\n  ? matches[0]\n  : 'review';\n\nreturn {\n  json: {\n    run_id: 'keyword_development_v1',\n    question_id: question.question_id,\n    title: question.title,\n    description: question.description,\n    predicted_category: category,\n    predicted_team: teams[category],\n    review_required: category === 'review',\n    processing_status: 'success',\n    model_name: 'keyword_rules',\n    prompt_version: 'rules_v1'\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        -64
+      ],
+      "id": "5cd18d46-a80d-4e2e-8b3f-03485368124b",
+      "name": "Keyword Rules"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_SHEET_TAB_ID",
+          "mode": "list",
+          "cachedResultName": "Development Input",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -192,
+        -64
+      ],
+      "id": "a9b83be1-eeac-4572-aefd-e0e51bd29c0b",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1392,
+        -112
+      ],
+      "id": "0675382f-ed8a-4961-a768-f83d1a87ffd7",
+      "name": "Wait"
+    }
+  ],
+  "connections": {
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ticket Input": {
+      "main": [
+        [
+          {
+            "node": "Keyword Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Ticket Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keyword Rules": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
